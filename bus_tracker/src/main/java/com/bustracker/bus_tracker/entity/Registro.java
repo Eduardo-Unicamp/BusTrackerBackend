@@ -3,6 +3,11 @@ package com.bustracker.bus_tracker.entity;
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 
+import org.locationtech.jts.geom.Coordinate;
+import org.locationtech.jts.geom.GeometryFactory;
+import org.locationtech.jts.geom.Point;
+import org.locationtech.jts.geom.PrecisionModel;
+
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -23,6 +28,9 @@ public class Registro {
 
     private Double latitude;
     private Double longitude;
+
+    @Column(columnDefinition = "geometry(Point,4326)")
+    private Point localizacao;
 
     private Double gpsPrecision,gpsBearing,velocity;
 
@@ -107,6 +115,13 @@ public class Registro {
         this.velocity = velocity;
     }
 
+    public Point getLocalizacao() {
+        return localizacao;
+    }
+
+    public void setLocalizacao(Point localizacao) {
+        this.localizacao = localizacao;
+    }
 
     @Override
     public String toString() {
