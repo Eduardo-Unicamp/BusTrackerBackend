@@ -1,6 +1,8 @@
 package com.bustracker.bus_tracker.util;
 
 import com.bustracker.bus_tracker.entity.Registro;
+import com.bustracker.bus_tracker.entity.RotaPrincipalOnibus;
+import org.locationtech.jts.geom.Point;
 
 import java.util.List;
 
@@ -38,9 +40,6 @@ public class GpsUtil {
         return List.of(mediaLat,mediaLon);
     }
 
-    public static boolean closerThanLimitToRoute(Double lat, Double lon, List<Double> BusRoute){
-        return true;//dummy
-    }
 
 
 
