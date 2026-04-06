@@ -18,4 +18,7 @@ public interface RotaPrincipalOnibusRepository extends JpaRepository<RotaPrincip
             @Param("nomeRota") String nomeRota,
             @Param("raioMetros") double raioMetros
     );
+
+    RotaPrincipalOnibus findByNomeRota(String nomeRota);
+
 }
