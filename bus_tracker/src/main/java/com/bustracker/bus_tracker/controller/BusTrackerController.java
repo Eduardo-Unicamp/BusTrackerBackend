@@ -35,8 +35,14 @@ public class BusTrackerController {
     }
 
     @GetMapping("/sendtoapp")
-    public BusTrackerDTO getBusInfo(){
-        return getBusInfoUseCase.execute();
+    public ResponseEntity<?> getBusInfo(){
+        try {
+            var result = getBusInfoUseCase.execute();
+            return ResponseEntity.ok(result);
+        }catch (NullPointerException e){
+            var errorMessage=new ErrorMessage("Nenhum feeder válido ativo!","No Data");
+            return ResponseEntity.status(400).body(errorMessage);
+        }
     }
 
 

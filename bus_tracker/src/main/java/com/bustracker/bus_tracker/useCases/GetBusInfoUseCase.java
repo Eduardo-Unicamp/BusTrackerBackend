@@ -43,7 +43,7 @@ public class GetBusInfoUseCase {
         //se não estiver, remove ele da List
         double maxDistance = 50.0;
         String nomeRota = "principal";
-        for(int i = 0;i<registrosRecentes.size();i++){
+        for(int i = registrosRecentes.size()-1;i>=0;i--){
             Point location = registrosRecentes.get(i).getLocalizacao();
             boolean closeToRoute = rotaPrincipalOnibusRepository.closerThanLimitToRoute(location,nomeRota,maxDistance);
             if(!closeToRoute){
