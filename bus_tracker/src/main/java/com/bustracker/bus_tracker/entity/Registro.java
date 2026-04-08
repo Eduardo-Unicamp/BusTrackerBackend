@@ -1,5 +1,6 @@
 package com.bustracker.bus_tracker.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 
@@ -29,6 +30,7 @@ public class Registro {
     private Double latitude;
     private Double longitude;
 
+    @JsonIgnore
     @Column(columnDefinition = "geometry(Point,4326)")
     private Point localizacao;
 

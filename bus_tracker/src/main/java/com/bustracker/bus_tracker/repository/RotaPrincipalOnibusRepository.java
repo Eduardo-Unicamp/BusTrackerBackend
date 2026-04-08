@@ -9,7 +9,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface RotaPrincipalOnibusRepository extends JpaRepository<RotaPrincipalOnibus, Long> {
     // Retorna true se o ponto do GPS estiver a menos de X metros do caminho salvo
-    @Query(value = "SELECT COUNT(*) > 0 FROM rota_principal_onibus rpo " +
+    @Query(value = "SELECT COUNT(*) > 0 FROM rota_oficial rpo " +
             "WHERE rpo.nome_rota = :nomeRota " +
             "AND ST_DWithin(CAST(:pontoUsuario AS geography), CAST(rpo.caminho AS geography), :raioMetros)",
             nativeQuery = true)

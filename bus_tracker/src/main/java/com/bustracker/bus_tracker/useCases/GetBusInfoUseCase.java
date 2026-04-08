@@ -23,15 +23,13 @@ public class GetBusInfoUseCase {
     @Autowired
     private RotaPrincipalOnibusRepository rotaPrincipalOnibusRepository;
 
-    @Autowired
-    private BusTrackerDTO response;
 
     public BusTrackerDTO execute(){
-        BusTrackerDTO resultDTO = new BusTrackerDTO();
+        BusTrackerDTO response = new BusTrackerDTO();
         //-----------------------
         //logica de processamento
         //  Define o tempo de corte ( dados dos últimos 2 minutos)
-        LocalDateTime cincoSegundosAtras = LocalDateTime.now().minusSeconds(5);
+        LocalDateTime cincoSegundosAtras = LocalDateTime.now().minusSeconds(500000000);
         // Busca no banco
         List<Registro> registrosRecentes = repository.findByMeasuringDateAfter(cincoSegundosAtras);
 
@@ -67,6 +65,7 @@ public class GetBusInfoUseCase {
         response.setNumberActiveFeeders(deviceCount);
 
 
+
         //ainda tem que substituir lat lon por ponto em varios lugares
 
 
@@ -83,6 +82,6 @@ public class GetBusInfoUseCase {
 
 
 
-        return resultDTO;
+        return response;
     }
 }
