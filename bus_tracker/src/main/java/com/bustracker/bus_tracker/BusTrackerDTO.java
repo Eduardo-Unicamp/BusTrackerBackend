@@ -9,9 +9,9 @@ public class BusTrackerDTO {
     private Double longitude;
     private Double gpsBearing;
     private LocalDateTime measuringDate;
-    private Byte numberActiveFeeders;
+    private Integer numberActiveFeeders;
 
-    public BusTrackerDTO(String busRoute, Double latitude, Double longitude, Double gpsBearing, LocalDateTime measuringDate, Byte numberActiveFeeders) {
+    public BusTrackerDTO(String busRoute, Double latitude, Double longitude, Double gpsBearing, LocalDateTime measuringDate, Integer numberActiveFeeders) {
         this.busRoute = busRoute;
         this.latitude = latitude;
         this.longitude = longitude;
@@ -62,11 +62,11 @@ public class BusTrackerDTO {
         this.measuringDate = measuringDate;
     }
 
-    public Byte getNumberActiveFeeders() {
+    public Integer getNumberActiveFeeders() {
         return numberActiveFeeders;
     }
 
-    public void setNumberActiveFeeders(Byte numberActiveFeeders) {
+    public void setNumberActiveFeeders(Integer numberActiveFeeders) {
         this.numberActiveFeeders = numberActiveFeeders;
     }
 
