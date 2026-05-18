@@ -11,8 +11,8 @@ import java.util.UUID;
 
 public interface RegistrosRepository extends JpaRepository<Registro, UUID> {
     List<Registro> findByMeasuringDateAfter( LocalDateTime measuringDateAfter);
-    Byte countDistinctSenderIdByBusRouteAndMeasuringDateAfter(String busRoute, LocalDateTime dataCorte);
-
+    Integer countDistinctSenderIdByBusRouteAndMeasuringDateAfter(String busRoute, LocalDateTime dataCorte);
+    
 
 
 }

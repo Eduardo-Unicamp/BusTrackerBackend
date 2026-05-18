@@ -2,6 +2,7 @@ package com.bustracker.bus_tracker.useCases;
 
 
 import com.bustracker.bus_tracker.entity.Registro;
+import com.bustracker.bus_tracker.exceptions.RequiredFieldsAreNullException;
 import com.bustracker.bus_tracker.repository.RegistrosRepository;
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.GeometryFactory;
@@ -19,7 +20,7 @@ public class RegistroDadosUseCase {
 
         if(registro.getLatitude()==null
                 ||registro.getLongitude()==null ||registro.getSenderId()==null ){
-            throw new IllegalArgumentException("Alguns campos obrigatórios não foram preenchidos!");
+            throw new RequiredFieldsAreNullException("Alguns campos obrigatórios não foram preenchidos!");
         }
 
         // 2. Prepara a fábrica (SRID 4326 = Padrão GPS)
